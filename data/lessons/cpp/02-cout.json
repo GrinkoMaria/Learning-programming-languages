@@ -1,0 +1,122 @@
+{
+  "id": "cpp-02-iostream",
+  "language": "cpp",
+  "title": "Урок 2. Подключение библиотек и iostream",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "Для чего нужна строка #include?",
+      "options": [
+        { "text": "Запускает компьютер.", "correct": false },
+        { "text": "Подключает необходимые заголовочные файлы.", "correct": true },
+        { "text": "Удаляет ненужные строки кода.", "correct": false }
+      ],
+      "explain": "#include подключает заголовочные файлы."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Что такое библиотека?",
+      "options": [
+        { "text": "Место, где компьютер хранит книги.", "correct": false },
+        { "text": "Программа, которая пишет код вместо тебя.", "correct": false },
+        { "text": "Набор готовых инструментов для программиста.", "correct": true }
+      ],
+      "explain": "Библиотека — набор готовых инструментов."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Что подключает iostream?",
+      "options": [
+        { "text": "Возможность создавать игры.", "correct": false },
+        { "text": "Возможности ввода и вывода данных.", "correct": true },
+        { "text": "Возможность менять обои рабочего стола.", "correct": false }
+      ],
+      "explain": "iostream — потоковый ввод-вывод."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "Выбери правильное написание.",
+      "options": [
+        { "text": "#include <Iostream>", "correct": false },
+        { "text": "include <iostream>", "correct": false },
+        { "text": "#include <iostream>", "correct": true }
+      ],
+      "explain": "Нужны решётка и маленькие буквы: #include <iostream>."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Что означает #include?",
+      "options": [
+        { "text": "Подключить.", "correct": true },
+        { "text": "Вывести.", "correct": false },
+        { "text": "Удалить.", "correct": false }
+      ],
+      "explain": "#include — «подключить»."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "Для чего нужны угловые скобки < > в этой записи?",
+      "code": "#include <iostream>",
+      "options": [
+        { "text": "Обозначают математическое неравенство.", "correct": false },
+        { "text": "Обозначают начало функции.", "correct": false },
+        { "text": "Обозначают имя подключаемого заголовочного файла.", "correct": true }
+      ],
+      "explain": "В угловых скобках — имя заголовочного файла."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "Какой инструмент из iostream позволяет выводить текст?",
+      "options": [
+        { "text": "show", "correct": false },
+        { "text": "cout", "correct": true },
+        { "text": "print", "correct": false }
+      ],
+      "explain": "cout — вывод."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "А какой позволяет вводить данные с клавиатуры?",
+      "options": [
+        { "text": "keyboard", "correct": false },
+        { "text": "input", "correct": false },
+        { "text": "cin", "correct": true }
+      ],
+      "explain": "cin — ввод."
+    },
+    {
+      "id": "9",
+      "type": "fill",
+      "question": "Вставь пропущенное слово. Подключи библиотеку для ввода и вывода.",
+      "code": "#include <________>",
+      "options": [
+        { "text": "main", "correct": false },
+        { "text": "iostream", "correct": true },
+        { "text": "cout", "correct": false }
+      ],
+      "explain": "Это iostream."
+    },
+    {
+      "id": "10",
+      "type": "code",
+      "question": "Перед тобой программа с пропущенной строкой. Самостоятельно допиши строку подключения библиотеки и запусти программу.",
+      "starterCode": "__________\n\nint main() {\n    std::cout << \"Я подключил библиотеку!\";\n    return 0;\n}",
+      "expectedOutput": "Я подключил библиотеку!",
+      "explain": "Вместо __________ напиши #include <iostream>."
+    }
+  ],
+  "finish": {
+    "title": "Урок завершён",
+    "subtitle": "Ты подключил библиотеку iostream и знаешь, за что отвечают cout и cin.",
+    "nextLesson": "Следующий урок: Структура программы и main()"
+  }
+}

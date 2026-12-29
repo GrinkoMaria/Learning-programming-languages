@@ -1,0 +1,125 @@
+{
+  "id": "cpp-01-intro",
+  "language": "cpp",
+  "title": "Урок 1. Первое знакомство с C++",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "C++ — это...",
+      "options": [
+        { "text": "Название нового вида кофе.", "correct": false },
+        { "text": "Язык программирования.", "correct": true },
+        { "text": "Программа для рисования котиков.", "correct": false }
+      ],
+      "explain": "Правильно. C++ — это язык программирования."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Компилятор — это программа, которая...",
+      "options": [
+        { "text": "Исправляет все ошибки программиста силой мысли.", "correct": false },
+        { "text": "Превращает компьютер в робота.", "correct": false },
+        { "text": "Переводит код в машинный код.", "correct": true }
+      ],
+      "explain": "Компилятор переводит код в машинный код."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Что делает эта команда?",
+      "code": "std::cout << \"Hello, world!\";",
+      "options": [
+        { "text": "Просит компьютер поздороваться с другим компьютером.", "correct": false },
+        { "text": "Выводит Hello, world! на экран.", "correct": true },
+        { "text": "Удаляет все файлы на компьютере.", "correct": false }
+      ],
+      "explain": "std::cout выводит текст на экран."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "Какой командой можно вывести текст на экран?",
+      "options": [
+        { "text": "std::show", "correct": false },
+        { "text": "std::hello", "correct": false },
+        { "text": "std::cout", "correct": true }
+      ],
+      "explain": "Вывод текста делает std::cout."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Что появится на экране?",
+      "code": "std::cout << \"C++\";",
+      "options": [
+        { "text": "C++", "correct": true },
+        { "text": "std::cout", "correct": false },
+        { "text": "Ошибка компилятора", "correct": false }
+      ],
+      "explain": "В кавычках строка, её и выводит cout."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "Что означают кавычки?",
+      "code": "std::cout << \"Привет!\";",
+      "options": [
+        { "text": "Они означают начало математического примера.", "correct": false },
+        { "text": "Они обозначают текстовую строку.", "correct": true },
+        { "text": "Они нужны, чтобы компьютер не скучал.", "correct": false }
+      ],
+      "explain": "Кавычки обозначают текстовую строку."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "А что будет здесь?",
+      "code": "std::cout << \"2 + 2\";",
+      "options": [
+        { "text": "4", "correct": false },
+        { "text": "Четыре кота", "correct": false },
+        { "text": "2 + 2", "correct": true }
+      ],
+      "explain": "Это строка, а не выражение — выводится как есть."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "Как правильно написать команду вывода числа 10?",
+      "options": [
+        { "text": "std::cout << 10;", "correct": true },
+        { "text": "std::cout = 10;", "correct": false },
+        { "text": "std::cout >> 10;", "correct": false }
+      ],
+      "explain": "Вывод — это <<, а не = или >>."
+    },
+    {
+      "id": "9",
+      "type": "fill",
+      "question": "Что нужно поставить в конце команды?",
+      "code": "std::cout << \"Я учу C++\"____",
+      "options": [
+        { "text": ":", "correct": false },
+        { "text": ";", "correct": true },
+        { "text": ".", "correct": false }
+      ],
+      "explain": "Каждая команда заканчивается точкой с запятой."
+    },
+    {
+      "id": "10",
+      "type": "code",
+      "question": "Пора попробовать самостоятельно! Напиши команду, которая выведет на экран: Я начинаю изучать C++!",
+      "starterCode": "#include <iostream>\n\nint main()\n{\n    // Напиши команду здесь\n}",
+      "expectedOutput": "Я начинаю изучать C++!",
+      "explain": "Используй std::cout, текст в кавычках и точку с запятой."
+    }
+  ],
+  "finish": {
+    "title": "Урок пройден!",
+    "subtitle": "Ты познакомилась с C++ и научилась выводить текст на экран.",
+    "nextLesson": "Следующий урок: Из чего состоит std::cout?"
+  }
+}

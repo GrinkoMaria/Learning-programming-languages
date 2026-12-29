@@ -3,13 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@gameguild/emception-ide": "^4.5.2",
+    "@gameguild/emception-react": "^4.5.2",
+    "@monaco-editor/react": "^4.7.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
     "next": "16.5.3",
+    "process": "^0.11.10",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -20,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "raw-loader": "^4.0.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

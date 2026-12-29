@@ -1,0 +1,122 @@
+{
+  "id": "cpp-03-main",
+  "language": "cpp",
+  "title": "Урок 3. Структура программы и main()",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "С чего начинается выполнение обычной программы на C++?",
+      "options": [
+        { "text": "С команды return 0", "correct": false },
+        { "text": "С функции main()", "correct": true },
+        { "text": "С команды cout", "correct": false }
+      ],
+      "explain": "Выполнение начинается с функции main()."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Что такое main()?",
+      "options": [
+        { "text": "Библиотека для работы с текстом.", "correct": false },
+        { "text": "Команда вывода информации.", "correct": false },
+        { "text": "Главная функция программы.", "correct": true }
+      ],
+      "explain": "main() — главная функция, точка входа."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Для чего нужны фигурные скобки { }?",
+      "options": [
+        { "text": "Для подключения библиотеки.", "correct": false },
+        { "text": "Для обозначения начала и конца блока кода.", "correct": true },
+        { "text": "Для завершения программы.", "correct": false }
+      ],
+      "explain": "{ } обозначают границы блока кода."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "Что обозначает return 0;?",
+      "options": [
+        { "text": "Программа должна повториться три раза.", "correct": false },
+        { "text": "Компьютер должен вывести число 0.", "correct": false },
+        { "text": "Программа завершилась успешно.", "correct": true }
+      ],
+      "explain": "return 0; — успешное завершение программы."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Выбери правильную запись функции main().",
+      "options": [
+        { "text": "main() int { }", "correct": false },
+        { "text": "int main() { }", "correct": true },
+        { "text": "int { main() }", "correct": false }
+      ],
+      "explain": "Правильно: int main() { }."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "Что произойдёт при запуске программы?",
+      "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Привет!\";\n    return 0;\n}",
+      "options": [
+        { "text": "На экране появится число 0.", "correct": false },
+        { "text": "Программа ничего не выведет.", "correct": false },
+        { "text": "На экране появится Привет!.", "correct": true }
+      ],
+      "explain": "cout выводит Привет!."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "Где должен находиться код, относящийся к функции main()?",
+      "options": [
+        { "text": "Перед функцией main().", "correct": false },
+        { "text": "Между фигурными скобками.", "correct": true },
+        { "text": "После return 0;.", "correct": false }
+      ],
+      "explain": "Код функции — между { }."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "Какой элемент сообщает о типе возвращаемого значения функции main()?",
+      "options": [
+        { "text": "return", "correct": false },
+        { "text": "main", "correct": false },
+        { "text": "int", "correct": true }
+      ],
+      "explain": "int — тип возвращаемого значения."
+    },
+    {
+      "id": "9",
+      "type": "fill",
+      "question": "Заполни пропуски. Какое слово нужно вставить?",
+      "code": "int main() {\n    std::cout << \"Я учу C++!\";\n    ______ 0;\n}",
+      "options": [
+        { "text": "cout", "correct": false },
+        { "text": "return", "correct": true },
+        { "text": "include", "correct": false }
+      ],
+      "explain": "Нужно return 0;."
+    },
+    {
+      "id": "10",
+      "type": "code",
+      "question": "Собери свою первую полноценную программу! В программе пропущены три элемента: укажи тип функции, добавь команду завершения и закрой функцию фигурной скобкой. После этого запусти программу.",
+      "starterCode": "#include <iostream>\n\n________ main() {\n    std::cout << \"Моя первая программа!\";\n    ________ 0;\n____",
+      "expectedOutput": "Моя первая программа!",
+      "explain": "Вставь int перед main(), return перед 0; и закрывающую } в конце."
+    }
+  ],
+  "finish": {
+    "title": "Урок завершён!",
+    "subtitle": "Сегодня ты узнала: main() — главная функция, { } — границы тела функции, int — тип возвращаемого значения, return 0; — успешное завершение программы.",
+    "nextLesson": "Следующий урок: Точка с запятой и фигурные скобки."
+  }
+}
