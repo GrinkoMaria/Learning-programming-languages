@@ -2,13 +2,14 @@ import { theoryLesson1 } from './01-intro';
 import { theoryLesson2 } from './02-iostream';
 import { theoryLesson3 } from './03-main';
 import { theoryLesson4 } from './04-semicolon';
+import { theoryLesson5 } from './05-newline';
 
 export const cppTheoryModules = [
   {
     id: 1,
     title: 'Раздел 1 · Основы C++',
     description: 'Язык программирования, компилятор, библиотеки и структура программы.',
-    lessons: [theoryLesson1, theoryLesson2, theoryLesson3, theoryLesson4],
+    lessons: [theoryLesson1, theoryLesson2, theoryLesson3, theoryLesson4, theoryLesson5],
   },
 ];
 
@@ -29,4 +30,7 @@ export const cppTerms = [
   ['Блок кода', 'Группа инструкций, объединённых в одну конструкцию'],
   ['Синтаксическая ошибка', 'Нарушение правил записи кода'],
   ['Компиляция', 'Процесс преобразования исходного кода компилятором'],
+  ['Управляющая последовательность', 'Специальная комбинация символов, выполняющая определённое действие'],
+  ['\\n', 'Последовательность для перехода на новую строку'],
+  ['Обратная косая черта \\', 'Символ, используемый в управляющих последовательностях'],
 ];
