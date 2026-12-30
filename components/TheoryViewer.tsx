@@ -3,16 +3,43 @@
 import { useState } from 'react';
 import { cppTheoryModules, cppTerms } from '@/data/theory/cpp';
 
+type Section = {
+  heading: string;
+  paragraphs?: string[];
+  flow?: string[];
+  code?: string;
+  output?: string;
+  bullets?: string[];
+  table?: string[][];
+  after?: string;
+};
+
+type TheoryLesson = {
+  id: number;
+  title: string;
+  subtitle: string;
+  sections: Section[];
+};
+
+type TheoryModule = {
+  id: number;
+  title: string;
+  description: string;
+  lessons: TheoryLesson[];
+};
+
 export default function TheoryViewer() {
   const [moduleId, setModuleId] = useState<number | null>(null);
   const [lessonIdx, setLessonIdx] = useState<number | null>(null);
+
+  const modules = cppTheoryModules as TheoryModule[];
 
   if (moduleId === null) {
     return (
       <div style={{ padding: 20 }}>
         <h2>Теория C++</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 20 }}>
-          {cppTheoryModules.map((mod) => (
+          {modules.map((mod) => (
             <button
               key={mod.id}
               onClick={() => setModuleId(mod.id)}
@@ -36,7 +63,7 @@ export default function TheoryViewer() {
     );
   }
 
-  const mod = cppTheoryModules.find((m) => m.id === moduleId)!;
+  const mod = modules.find((m) => m.id === moduleId)!;
 
   if (lessonIdx === null) {
     return (
