@@ -113,7 +113,7 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
   }
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto', padding: 20, color: 'var(--text)' }}>
+    <div style={{ maxWidth: 860, margin: '0 auto', padding: 24, color: 'var(--text)' }}>
       <div style={{ height: 8, background: 'var(--border)', borderRadius: 4, marginBottom: 16 }}>
         <div style={{ width: `${progress}%`, height: '100%', background: 'var(--accent)', borderRadius: 4 }} />
       </div>
@@ -122,7 +122,7 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
         Задание {index + 1} из {steps.length}
       </p>
 
-      <h3>
+      <h3 style={{ fontSize: 20 }}>
         {index + 1}. {step.question}
       </h3>
 
