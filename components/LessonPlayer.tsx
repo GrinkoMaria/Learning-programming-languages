@@ -54,17 +54,17 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
 
   const checkCode = async () => {
     try {
-      const res = await fetch('https://wandbox.org/api/compile.json', {
+      const res = await fetch('https://runlet.codealong.live/execute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          compiler: 'gcc-head',
+          language: 'cpp',
           code: userCode || step.starterCode || '',
         }),
       });
-      const data = await res.json();
-      const out = (data.program_output || '').trim();
-      const ok = out === (step.expectedOutput || '').trim();
+      const data: { status: string; stdout?: string; stderr?: string } = await res.json();
+      const out = (data.stdout || '').trim();
+      const ok = data.status === 'OK' && out === (step.expectedOutput || '').trim();
       setChecked(true);
       setIsCorrect(ok);
       if (ok) setXp((v) => v + lesson.xpPerCorrect);

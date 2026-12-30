@@ -18,16 +18,22 @@ export default function CodeEditor({
     setRunning(true);
     setOutput('Компиляция...');
     try {
-      const res = await fetch('https://wandbox.org/api/compile.json', {
+      const res = await fetch('https://runlet.codealong.live/execute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ compiler: 'gcc-head', code }),
+        body: JSON.stringify({
+          language: 'cpp',
+          code: code,
+        }),
       });
       const data = await res.json();
-      if (data.program_output) setOutput(data.program_output);
-      else if (data.compiler_error) setOutput('Ошибка компиляции:\n' + data.compiler_error);
-      else if (data.program_error) setOutput('Ошибка выполнения:\n' + data.program_error);
-      else setOutput(JSON.stringify(data));
+      if (data.status === 'OK') {
+        setOutput(data.stdout || 'Программа выполнилась без вывода.');
+      } else if (data.status === 'CE') {
+        setOutput('Ошибка компиляции:\n' + data.stderr);
+      } else {
+        setOutput(`Ошибка (${data.status}):\n${data.stderr || data.stdout}`);
+      }
     } catch (e: any) {
       setOutput('Ошибка сети: ' + e.message);
     }
