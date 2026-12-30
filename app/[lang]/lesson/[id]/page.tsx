@@ -16,7 +16,7 @@ export default function LessonPage() {
       </Link>
 
       <div style={{ marginTop: 20 }}>
-        {['1', '2', '3', '4', '5', '6', '7'].includes(id) ? (
+        {['1', '2', '3', '4', '5', '6', '7', '8'].includes(id) ? (
           <LessonPlayer lessonId={id} />
         ) : (
           <p>Этот урок ещё в разработке.</p>

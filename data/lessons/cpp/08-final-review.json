@@ -1,0 +1,134 @@
+{
+  "id": "cpp-08-final-review",
+  "language": "cpp",
+  "title": "Урок 8. Итоговое повторение: собираем свою программу",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "Что необходимо подключить, чтобы использовать std::cout?",
+      "options": [
+        { "text": "#include <main>", "correct": false },
+        { "text": "#include <iostream>", "correct": true },
+        { "text": "#include <cout>", "correct": false },
+        { "text": "#include <program>", "correct": false }
+      ],
+      "explain": "Для std::cout нужен <iostream>."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Как правильно вывести слово Привет?",
+      "options": [
+        { "text": "std::cout (\"Привет\");", "correct": false },
+        { "text": "std::cout = \"Привет\";", "correct": false },
+        { "text": "std::cout << \"Привет\";", "correct": true },
+        { "text": "cout >> \"Привет\";", "correct": false }
+      ],
+      "explain": "Вывод — std::cout << \"Привет\";."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Что появится на экране?",
+      "code": "#include <iostream>\n\nint main() {\n    std::cout << \"C++\";\n    std::cout << \"2026\";\n    return 0;\n}",
+      "options": [
+        { "text": "C++ 2026 на разных строках", "correct": false },
+        { "text": "C++2026", "correct": true },
+        { "text": "Только C++", "correct": false },
+        { "text": "Ошибка компиляции", "correct": false }
+      ],
+      "explain": "Без \\n текст склеивается в одну строку."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "В программе пропущена одна точка с запятой. Где?",
+      "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Привет!\"\n    return 0;\n}",
+      "options": [
+        { "text": "После std::cout << \"Привет!\"", "correct": true },
+        { "text": "После int main()", "correct": false },
+        { "text": "После return 0", "correct": false },
+        { "text": "В конце программы", "correct": false }
+      ],
+      "explain": "Нужна ; после команды cout."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Для чего нужен \\n?",
+      "options": [
+        { "text": "Удаляет текст", "correct": false },
+        { "text": "Завершает программу", "correct": false },
+        { "text": "Переносит текст на новую строку", "correct": true },
+        { "text": "Подключает библиотеку", "correct": false }
+      ],
+      "explain": "\\n — перенос строки."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "Сколько строк появится на экране?",
+      "code": "std::cout << \"Первый\\nВторой\\nТретий\";",
+      "options": [
+        { "text": "Две", "correct": false },
+        { "text": "Три", "correct": true },
+        { "text": "Четыре", "correct": false },
+        { "text": "Одна", "correct": false }
+      ],
+      "explain": "Два \\n дают три строки."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "Что выведет программа?",
+      "code": "#include <iostream>\n\nint main() {\n    // Выводим приветствие\n    std::cout << \"Привет!\";\n    return 0;\n}",
+      "options": [
+        { "text": "Привет! и Выводим приветствие", "correct": false },
+        { "text": "Только Выводим приветствие", "correct": false },
+        { "text": "Ничего", "correct": false },
+        { "text": "Только Привет!", "correct": true }
+      ],
+      "explain": "Комментарий не выводится."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "Как правильно оформить многострочный комментарий?",
+      "options": [
+        { "text": "// комментарий //", "correct": false },
+        { "text": "<!-- комментарий -->", "correct": false },
+        { "text": "/* комментарий */", "correct": true },
+        { "text": "{ комментарий }", "correct": false }
+      ],
+      "explain": "Многострочный комментарий — /* ... */."
+    },
+    {
+      "id": "9",
+      "type": "choice",
+      "question": "Что нужно исправить в программе?",
+      "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Я изучаю C++!\"\n    std::cout << \"Это мой первый модуль!\";\n    return 0;",
+      "options": [
+        { "text": "Добавить ; после первой команды cout и закрыть фигурную скобку }", "correct": true },
+        { "text": "Удалить #include", "correct": false },
+        { "text": "Заменить cout на cin", "correct": false },
+        { "text": "Удалить return 0;", "correct": false }
+      ],
+      "explain": "Нужны ; после первого cout и } в конце."
+    },
+    {
+      "id": "10",
+      "type": "code",
+      "question": "Напиши программу, которая подключает <iostream>, содержит main(), однострочный и многострочный комментарии, выводит три строки через \\n и завершается return 0;. Текст: Привет! / Я изучаю C++. / Это мой первый модуль!.",
+      "starterCode": "// напиши код здесь\n",
+      "expectedOutput": "Привет!\nЯ изучаю C++.\nЭто мой первый модуль!",
+      "explain": "Используй #include <iostream>, //, /* */, std::cout с \\n и return 0;."
+    }
+  ],
+  "finish": {
+    "title": "Модуль 1 завершён!",
+    "subtitle": "Ты изучил основы C++: компилятор, iostream, main(), синтаксис, \\n и комментарии.",
+    "nextLesson": "Следующий модуль: Модуль 2. Переменные и типы данных."
+  }
+}

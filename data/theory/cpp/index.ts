@@ -5,13 +5,14 @@ import { theoryLesson4 } from './04-semicolon';
 import { theoryLesson5 } from './05-newline';
 import { theoryLesson6 } from './06-comments';
 import { theoryLesson7 } from './07-review';
+import { theoryLesson8 } from './08-final-review';
 
 export const cppTheoryModules = [
   {
     id: 1,
     title: 'Раздел 1 · Основы C++',
     description: 'Язык программирования, компилятор, библиотеки и структура программы.',
-    lessons: [theoryLesson1, theoryLesson2, theoryLesson3, theoryLesson4, theoryLesson5, theoryLesson6, theoryLesson7],
+    lessons: [theoryLesson1, theoryLesson2, theoryLesson3, theoryLesson4, theoryLesson5, theoryLesson6, theoryLesson7, theoryLesson8],
   },
 ];
 
