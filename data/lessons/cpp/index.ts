@@ -1,4 +1,26 @@
-export const cppLessons = [
+export type LessonMeta = {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  xp: number;
+};
+
+export type ModuleMeta = {
+  id: number;
+  title: string;
+  description: string;
+};
+
+export const cppModules: ModuleMeta[] = [
+  {
+    id: 1,
+    title: 'Модуль 1. Основы C++',
+    description: 'Первая программа, подключение библиотек и структура программы.',
+  },
+];
+
+export const cppLessons: LessonMeta[] = [
   {
     id: 1,
     slug: '01-intro',
@@ -8,7 +30,7 @@ export const cppLessons = [
   },
   {
     id: 2,
-    slug: '02-iostream',
+    slug: '02-cout',
     title: 'Подключение библиотек и iostream',
     description: 'Зачем нужен #include, что такое библиотека и iostream.',
     xp: 50,
@@ -18,20 +40,6 @@ export const cppLessons = [
     slug: '03-main',
     title: 'Структура программы и main()',
     description: 'Точка входа, фигурные скобки и return 0.',
-    xp: 50,
-  },
-  {
-    id: 4,
-    slug: '04-semicolon',
-    title: 'Точка с запятой и фигурные скобки',
-    description: 'Правила, без которых код не скомпилируется.',
-    xp: 50,
-  },
-  {
-    id: 5,
-    slug: '05-variables',
-    title: 'Переменные',
-    description: 'Как хранить данные в программе.',
     xp: 50,
   },
 ];
