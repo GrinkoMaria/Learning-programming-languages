@@ -1,0 +1,129 @@
+{
+  "id": "cpp-07-review",
+  "language": "cpp",
+  "title": "Урок 7. Повторение: первые шаги в C++",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "Что такое C++?",
+      "options": [
+        { "text": "Текстовый редактор", "correct": false },
+        { "text": "Язык программирования", "correct": true },
+        { "text": "Операционная система", "correct": false },
+        { "text": "Компьютерная игра", "correct": false }
+      ],
+      "explain": "C++ — язык программирования."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Для чего нужен компилятор?",
+      "options": [
+        { "text": "Для создания картинок", "correct": false },
+        { "text": "Для подключения интернета", "correct": false },
+        { "text": "Для перевода исходного кода в машинный код", "correct": true },
+        { "text": "Для хранения файлов", "correct": false }
+      ],
+      "explain": "Компилятор переводит исходный код в машинный."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Что делает эта запись?",
+      "code": "std::cout << \"Привет!\";",
+      "options": [
+        { "text": "Запрашивает текст у пользователя", "correct": false },
+        { "text": "Выводит текст на экран", "correct": true },
+        { "text": "Завершает программу", "correct": false },
+        { "text": "Подключает библиотеку", "correct": false }
+      ],
+      "explain": "std::cout выводит текст."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "Какой заголовочный файл нужен для использования cout?",
+      "options": [
+        { "text": "<string>", "correct": false },
+        { "text": "<main>", "correct": false },
+        { "text": "<iostream>", "correct": true },
+        { "text": "<output>", "correct": false }
+      ],
+      "explain": "Нужен <iostream>."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Что означает std в записи std::cout?",
+      "options": [
+        { "text": "Название функции", "correct": false },
+        { "text": "Стандартное пространство имён", "correct": true },
+        { "text": "Название переменной", "correct": false },
+        { "text": "Команда компилятора", "correct": false }
+      ],
+      "explain": "std — стандартное пространство имён."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "С чего начинается выполнение обычной программы C++?",
+      "options": [
+        { "text": "С #include", "correct": false },
+        { "text": "С return", "correct": false },
+        { "text": "С cout", "correct": false },
+        { "text": "С функции main()", "correct": true }
+      ],
+      "explain": "С функции main()."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "Что означает int в записи int main()?",
+      "options": [
+        { "text": "Тип возвращаемого значения функции", "correct": true },
+        { "text": "Название программы", "correct": false },
+        { "text": "Команду вывода текста", "correct": false },
+        { "text": "Подключение библиотеки", "correct": false }
+      ],
+      "explain": "int — тип возвращаемого значения."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "Что обозначают фигурные скобки { }?",
+      "options": [
+        { "text": "Начало и конец блока кода", "correct": true },
+        { "text": "Вывод текста", "correct": false },
+        { "text": "Подключение библиотеки", "correct": false },
+        { "text": "Завершение компиляции", "correct": false }
+      ],
+      "explain": "{ } — границы блока кода."
+    },
+    {
+      "id": "9",
+      "type": "choice",
+      "question": "Найди правильную программу.",
+      "options": [
+        { "text": "А: #include <iostream> ... int main() { std::cout << \"Я изучаю C++!\"; return 0; }", "correct": true },
+        { "text": "Б: int main() #include <iostream> { cout \"Я изучаю C++!\"; }", "correct": false },
+        { "text": "В: #include <iostream> std::cout << \"Я изучаю C++!\"; int main()", "correct": false }
+      ],
+      "explain": "Правильный вариант — А."
+    },
+    {
+      "id": "10",
+      "type": "code",
+      "question": "Напиши программу на C++, которая подключает <iostream>, содержит функцию main(), выводит на экран текст «Я изучаю язык C++!» и завершается с помощью return 0;.",
+      "starterCode": "#include <iostream>\n\nint main() {\n    // Напиши код здесь\n    return 0;\n}",
+      "expectedOutput": "Я изучаю язык C++!",
+      "explain": "Используй std::cout и return 0;."
+    }
+  ],
+  "finish": {
+    "title": "Урок завершён!",
+    "subtitle": "Ты повторил основные понятия C++ и научился составлять простую программу.",
+    "nextLesson": "Следующий урок: итоговое повторение модуля."
+  }
+}
