@@ -18,21 +18,17 @@ export default function CodeEditor({
     setRunning(true);
     setOutput('Компиляция...');
     try {
-      const res = await fetch('https://runlet.codealong.live/execute', {
+      const res = await fetch('/api/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          language: 'cpp',
-          code: code,
-        }),
+        body: JSON.stringify({ code }),
       });
       const data = await res.json();
-      if (data.status === 'OK') {
-        setOutput(data.stdout || 'Программа выполнилась без вывода.');
-      } else if (data.status === 'CE') {
-        setOutput('Ошибка компиляции:\n' + data.stderr);
+
+      if (data.error) {
+        setOutput('Ошибка:\n' + data.error);
       } else {
-        setOutput(`Ошибка (${data.status}):\n${data.stderr || data.stdout}`);
+        setOutput(data.output || 'Программа выполнилась без вывода.');
       }
     } catch (e: any) {
       setOutput('Ошибка сети: ' + e.message);

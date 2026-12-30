@@ -54,17 +54,14 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
 
   const checkCode = async () => {
     try {
-      const res = await fetch('https://runlet.codealong.live/execute', {
+      const res = await fetch('/api/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          language: 'cpp',
-          code: userCode || step.starterCode || '',
-        }),
+        body: JSON.stringify({ code: userCode || step.starterCode || '' }),
       });
-      const data: { status: string; stdout?: string; stderr?: string } = await res.json();
-      const out = (data.stdout || '').trim();
-      const ok = data.status === 'OK' && out === (step.expectedOutput || '').trim();
+      const data = await res.json();
+      const out = (data.output || '').trim();
+      const ok = !data.error && out === (step.expectedOutput || '').trim();
       setChecked(true);
       setIsCorrect(ok);
       if (ok) setXp((v) => v + lesson.xpPerCorrect);
