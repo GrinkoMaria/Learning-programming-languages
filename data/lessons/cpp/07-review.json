@@ -116,9 +116,9 @@
       "id": "10",
       "type": "code",
       "question": "Напиши программу на C++, которая подключает <iostream>, содержит функцию main(), выводит на экран текст «Я изучаю язык C++!» и завершается с помощью return 0;.",
-      "starterCode": "#include <iostream>\n\nint main() {\n    // Напиши код здесь\n    return 0;\n}",
+      "starterCode": "// напиши код здесь\n",
       "expectedOutput": "Я изучаю язык C++!",
-      "explain": "Используй std::cout и return 0;."
+      "explain": "Используй #include <iostream>, int main(), std::cout и return 0;."
     }
   ],
   "finish": {
