@@ -26,4 +26,5 @@ export const cppLessons: LessonMeta[] = [
   { id: 3, slug: '03-main', title: 'Структура программы и main()', description: 'Точка входа, фигурные скобки и return 0.', xp: 50 },
   { id: 4, slug: '04-semicolon', title: 'Точка с запятой и фигурные скобки', description: 'Правила, без которых код не скомпилируется.', xp: 50 },
   { id: 5, slug: '05-newline', title: 'Перенос строки — \\n', description: 'Управляем выводом текста в консоль.', xp: 50 },
+  { id: 6, slug: '06-comments', title: 'Комментарии в C++', description: 'Как оставлять пояснения в коде.', xp: 50 },
 ];

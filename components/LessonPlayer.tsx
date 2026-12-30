@@ -7,6 +7,7 @@ import lesson2 from '@/data/lessons/cpp/02-cout.json';
 import lesson3 from '@/data/lessons/cpp/03-main.json';
 import lesson4 from '@/data/lessons/cpp/04-semicolon.json';
 import lesson5 from '@/data/lessons/cpp/05-newline.json';
+import lesson6 from '@/data/lessons/cpp/06-comments.json';
 
 type Option = { text: string; correct: boolean };
 type Step = {
@@ -26,6 +27,7 @@ const lessons: Record<string, typeof lesson1> = {
   '3': lesson3,
   '4': lesson4,
   '5': lesson5,
+  '6': lesson6,
 };
 
 export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) {

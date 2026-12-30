@@ -3,13 +3,14 @@ import { theoryLesson2 } from './02-iostream';
 import { theoryLesson3 } from './03-main';
 import { theoryLesson4 } from './04-semicolon';
 import { theoryLesson5 } from './05-newline';
+import { theoryLesson6 } from './06-comments';
 
 export const cppTheoryModules = [
   {
     id: 1,
     title: 'Раздел 1 · Основы C++',
     description: 'Язык программирования, компилятор, библиотеки и структура программы.',
-    lessons: [theoryLesson1, theoryLesson2, theoryLesson3, theoryLesson4, theoryLesson5],
+    lessons: [theoryLesson1, theoryLesson2, theoryLesson3, theoryLesson4, theoryLesson5, theoryLesson6],
   },
 ];
 
@@ -33,4 +34,7 @@ export const cppTerms = [
   ['Управляющая последовательность', 'Специальная комбинация символов, выполняющая определённое действие'],
   ['\\n', 'Последовательность для перехода на новую строку'],
   ['Обратная косая черта \\', 'Символ, используемый в управляющих последовательностях'],
+  ['Комментарий', 'Пояснение в исходном коде, не выполняемое программой'],
+  ['Однострочный комментарий', 'Комментарий, начинающийся с //'],
+  ['Многострочный комментарий', 'Комментарий, ограниченный символами /* */'],
 ];
