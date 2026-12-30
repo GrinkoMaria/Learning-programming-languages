@@ -12,7 +12,15 @@ export default function LanguagePage() {
   const lessons = lang === 'cpp' ? cppLessons : [];
   const modules = lang === 'cpp' ? cppModules : [];
 
-  const [tab, setTab] = useState<'theory' | 'practice' | 'terms' | 'examples' | 'notes'>('theory');
+  const [tab, setTab] = useState<'theory' | 'practice' | 'terms' | 'examples' | 'notes'>(() => {
+    if (typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search);
+      const t = urlParams.get('tab');
+      if (t === 'practice' || t === 'terms' || t === 'examples' || t === 'notes') return t;
+    }
+    return 'theory';
+  });
+
   const [done, setDone] = useState<Record<number, boolean>>({});
 
   useEffect(() => {

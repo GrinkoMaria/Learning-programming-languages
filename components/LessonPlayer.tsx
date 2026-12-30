@@ -105,7 +105,7 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
         <p>{lesson.finish.subtitle}</p>
         <h2 style={{ color: 'var(--accent)' }}>+{xp} XP</h2>
         <p>{lesson.finish.nextLesson}</p>
-        <a href="/cpp" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
+        <a href="/cpp?tab=practice" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
           ← Вернуться к списку уроков
         </a>
       </div>
