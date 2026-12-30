@@ -62,8 +62,10 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
         body: JSON.stringify({ code: userCode || step.starterCode || '' }),
       });
       const data = await res.json();
-      const out = (data.output || '').trim();
-      const ok = !data.error && out === (step.expectedOutput || '').trim();
+      const normalize = (s: string) => s.replace(/\r\n/g, '\n').trim();
+      const out = normalize(data.output || '');
+      const expected = normalize(step.expectedOutput || '');
+      const ok = !data.error && out === expected;
       setChecked(true);
       setIsCorrect(ok);
       if (ok) setXp((v) => v + lesson.xpPerCorrect);
