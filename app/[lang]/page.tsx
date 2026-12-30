@@ -73,7 +73,7 @@ export default function LanguagePage() {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   {list.map((lesson) => {
-                    const available = lesson.id <= 3;
+                    const available = lesson.id <= 4;
                     const isDone = !!done[lesson.id];
 
                     return (

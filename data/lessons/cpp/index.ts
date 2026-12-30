@@ -42,4 +42,11 @@ export const cppLessons: LessonMeta[] = [
     description: 'Точка входа, фигурные скобки и return 0.',
     xp: 50,
   },
+  {
+    id: 4,
+    slug: '04-semicolon',
+    title: 'Точка с запятой и фигурные скобки',
+    description: 'Правила, без которых код не скомпилируется.',
+    xp: 50,
+  },
 ];

@@ -1,0 +1,124 @@
+{
+  "id": "cpp-04-semicolon",
+  "language": "cpp",
+  "title": "Урок 4. Точка с запятой и фигурные скобки",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "Для чего нужна точка с запятой ; в C++?",
+      "options": [
+        { "text": "Обозначает начало программы.", "correct": false },
+        { "text": "Завершает инструкцию.", "correct": true },
+        { "text": "Подключает библиотеку.", "correct": false }
+      ],
+      "explain": "Точка с запятой завершает инструкцию."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Найди правильную запись:",
+      "options": [
+        { "text": "std::cout << \"Привет!\"", "correct": false },
+        { "text": "std::cout << \"Привет!\":", "correct": false },
+        { "text": "std::cout << \"Привет!\";", "correct": true }
+      ],
+      "explain": "В конце нужна ;."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Что обозначают фигурные скобки { }?",
+      "options": [
+        { "text": "Начало и конец блока кода.", "correct": true },
+        { "text": "Начало и конец текстовой строки.", "correct": false },
+        { "text": "Подключение новой библиотеки.", "correct": false }
+      ],
+      "explain": "{ } — границы блока кода."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "Сколько точек с запятой не хватает в программе?",
+      "code": "int main() {\n    std::cout << \"Привет!\"\n    return 0\n}",
+      "options": [
+        { "text": "Одной.", "correct": false },
+        { "text": "Трёх.", "correct": false },
+        { "text": "Двух.", "correct": true }
+      ],
+      "explain": "Не хватает ; после cout и после return 0."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Что произойдёт, если забыть закрывающую фигурную скобку }?",
+      "options": [
+        { "text": "Программа автоматически добавит её.", "correct": false },
+        { "text": "Может возникнуть ошибка компиляции.", "correct": true },
+        { "text": "Компьютер выведет фигурную скобку на экран.", "correct": false }
+      ],
+      "explain": "Без } компилятор выдаст ошибку."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "Нужно ли ставить точку с запятой после закрывающей скобки функции main()?",
+      "code": "int main() {\n    return 0;\n}",
+      "options": [
+        { "text": "Да, обязательно.", "correct": false },
+        { "text": "Только если есть команда cout.", "correct": false },
+        { "text": "Нет, после закрывающей скобки функции она не нужна.", "correct": true }
+      ],
+      "explain": "После } функции ; не ставят."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "Найди ошибку:",
+      "code": "int main() {\n    std::cout << \"Hello!\";\n    return 0;",
+      "options": [
+        { "text": "Не хватает закрывающей фигурной скобки.", "correct": true },
+        { "text": "Не хватает точки с запятой после main().", "correct": false },
+        { "text": "Неправильно написано слово return.", "correct": false }
+      ],
+      "explain": "В конце не хватает }."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "Какая запись правильная?",
+      "options": [
+        { "text": "int main() {\n    std::cout << \"Привет!\";\n}", "correct": true },
+        { "text": "int main() {\n    std::cout << \"Привет!\";\n}\n;", "correct": false },
+        { "text": "int main() {\n    std::cout << \"Привет!\";\n)", "correct": false }
+      ],
+      "explain": "После } лишняя ; не нужна."
+    },
+    {
+      "id": "9",
+      "type": "fill",
+      "question": "Какой символ необходимо поставить?",
+      "code": "int main() {\n    std::cout << \"Я учу C++!\"□\n    return 0;\n}",
+      "options": [
+        { "text": "}", "correct": false },
+        { "text": ";", "correct": true },
+        { "text": ":", "correct": false }
+      ],
+      "explain": "Нужна точка с запятой ;."
+    },
+    {
+      "id": "10",
+      "type": "code",
+      "question": "Исправь программу так, чтобы она успешно компилировалась и выводила две строки: Привет! и Я изучаю C++!. В программе допущено три ошибки.",
+      "starterCode": "#include <iostream>\n\nint main() {\n    std::cout << \"Привет!\"\n    std::cout << \"Я изучаю C++!\";\n    return 0;\n",
+      "expectedOutput": "Привет!\nЯ изучаю C++!",
+      "explain": "Нужно добавить ; после «Привет!» и закрывающую } в конце."
+    }
+  ],
+  "finish": {
+    "title": "Урок завершён!",
+    "subtitle": "Ты научилась правильно завершать инструкции, использовать фигурные скобки и находить простые синтаксические ошибки.",
+    "nextLesson": "Следующий урок: Переменные."
+  }
+}
