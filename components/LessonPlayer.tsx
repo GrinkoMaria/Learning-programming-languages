@@ -24,6 +24,15 @@ type Step = {
   explain?: string;
 };
 
+type SavedState = {
+  index: number;
+  selected: number | null;
+  checked: boolean;
+  isCorrect: boolean;
+  xp: number;
+  userCode: string;
+};
+
 const lessons: Record<string, typeof lesson1> = {
   '1': lesson1,
   '2': lesson2,
@@ -38,6 +47,7 @@ const lessons: Record<string, typeof lesson1> = {
 export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) {
   const lesson = lessons[lessonId] || lesson1;
   const steps = lesson.steps as Step[];
+
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -47,6 +57,30 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
 
   const step = steps[index];
   const progress = useMemo(() => Math.round((index / steps.length) * 100), [index, steps.length]);
+
+  // Восстановление сохранённого состояния при монтировании
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(`cpp-progress-${lessonId}`);
+      if (raw) {
+        const s: SavedState = JSON.parse(raw);
+        setIndex(s.index ?? 0);
+        setSelected(s.selected ?? null);
+        setChecked(s.checked ?? false);
+        setIsCorrect(s.isCorrect ?? false);
+        setXp(s.xp ?? 0);
+        setUserCode(s.userCode ?? '');
+      }
+    } catch {}
+  }, [lessonId]);
+
+  // Сохранение состояния при каждом изменении
+  useEffect(() => {
+    try {
+      const s: SavedState = { index, selected, checked, isCorrect, xp, userCode };
+      sessionStorage.setItem(`cpp-progress-${lessonId}`, JSON.stringify(s));
+    } catch {}
+  }, [index, selected, checked, isCorrect, xp, userCode, lessonId]);
 
   const resetStep = () => {
     setSelected(null);
