@@ -15,13 +15,22 @@ type Section = {
   after?: string;
 };
 
+type TheoryLesson = {
+  id: number;
+  title: string;
+  subtitle: string;
+  sections: Section[];
+};
+
 export default function TheoryLessonPage() {
   const params = useParams();
   const lang = params.lang as string;
   const id = Number(params.id);
 
-  const mod = cppTheoryModules[0];
-  const lesson = mod.lessons.find((l) => l.id === id);
+  const allLessons: TheoryLesson[] = cppTheoryModules.flatMap(
+    (m) => m.lessons as unknown as TheoryLesson[]
+  );
+  const lesson = allLessons.find((l) => l.id === id);
 
   if (!lesson) {
     return (
@@ -43,7 +52,7 @@ export default function TheoryLessonPage() {
       <h1>{lesson.title}</h1>
       <p style={{ color: 'var(--muted)' }}>{lesson.subtitle}</p>
 
-      {(lesson.sections as Section[]).map((s, idx) => (
+      {lesson.sections.map((s, idx) => (
         <section key={idx} style={{ marginTop: 24 }}>
           <h3>{s.heading}</h3>
           {s.paragraphs?.map((p, i) => (
