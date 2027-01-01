@@ -50,13 +50,13 @@ export default function LanguagePage() {
     setOpenModules((prev) => ({ ...prev, [modId]: !prev[modId] }));
   };
 
-  const tabs = [
+  const tabs: { id: 'theory' | 'practice' | 'terms' | 'examples' | 'notes'; label: string; primary?: boolean }[] = [
     { id: 'practice', label: 'Практика', primary: true },
     { id: 'theory', label: 'Теория' },
     { id: 'terms', label: 'Термины' },
     { id: 'examples', label: 'Разборы' },
     { id: 'notes', label: 'Быстрые конспекты' },
-  ] as const;
+  ];
 
   return (
     <div style={{ padding: 20, color: 'var(--text)', maxWidth: 800, margin: '0 auto' }}>
