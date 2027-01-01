@@ -19,6 +19,11 @@ export const cppModules: ModuleMeta[] = [
     title: 'Модуль 1. Основы C++',
     description: 'Первая программа, подключение библиотек и структура программы.',
   },
+  {
+    id: 2,
+    title: 'Модуль 2. Переменные',
+    description: 'Числовые переменные, типы данных и работа с ними.',
+  },
 ];
 
 export const cppLessons: LessonMeta[] = [
@@ -30,4 +35,5 @@ export const cppLessons: LessonMeta[] = [
   { id: 6, slug: '06-comments', title: 'Комментарии в C++', description: 'Как оставлять пояснения в коде.', xp: 50, available: true },
   { id: 7, slug: '07-review', title: 'Повторение: первые шаги в C++', description: 'Закрепляем первые три урока.', xp: 50, available: true },
   { id: 8, slug: '08-final-review', title: 'Итоговое повторение: собираем свою программу', description: 'Собираем всё вместе и завершаем модуль.', xp: 50, available: true },
+  { id: 9, slug: '09-numeric-variables', title: 'Числовые переменные', description: 'Как создавать переменные, задавать значения и выводить их.', xp: 50, available: true },
 ];

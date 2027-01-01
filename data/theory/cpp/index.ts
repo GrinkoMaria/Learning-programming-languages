@@ -6,6 +6,7 @@ import { theoryLesson5 } from './05-newline';
 import { theoryLesson6 } from './06-comments';
 import { theoryLesson7 } from './07-review';
 import { theoryLesson8 } from './08-final-review';
+import { theoryLesson9 } from './09-numeric-variables';
 
 export const cppTheoryModules = [
   {
@@ -13,6 +14,12 @@ export const cppTheoryModules = [
     title: 'Раздел 1 · Основы C++',
     description: 'Язык программирования, компилятор, библиотеки и структура программы.',
     lessons: [theoryLesson1, theoryLesson2, theoryLesson3, theoryLesson4, theoryLesson5, theoryLesson6, theoryLesson7, theoryLesson8],
+  },
+  {
+    id: 2,
+    title: 'Раздел 2 · Переменные',
+    description: 'Числовые переменные, типы данных и работа с ними.',
+    lessons: [theoryLesson9],
   },
 ];
 
@@ -39,4 +46,6 @@ export const cppTerms = [
   ['Комментарий', 'Пояснение в исходном коде, не выполняемое программой'],
   ['Однострочный комментарий', 'Комментарий, начинающийся с //'],
   ['Многострочный комментарий', 'Комментарий, ограниченный символами /* */'],
+  ['Переменная', 'Именованная область памяти для хранения значения'],
+  ['Инициализация', 'Задание начального значения переменной'],
 ];

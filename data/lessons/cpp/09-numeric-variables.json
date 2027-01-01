@@ -1,0 +1,123 @@
+{
+  "id": "cpp-09-numeric-variables",
+  "language": "cpp",
+  "title": "Урок 9. Числовые переменные",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "Как правильно объявить целочисленную переменную с именем age?",
+      "options": [
+        { "text": "age int;", "correct": false },
+        { "text": "int age;", "correct": true },
+        { "text": "number age;", "correct": false },
+        { "text": "create age;", "correct": false }
+      ],
+      "explain": "Сначала тип int, затем имя."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Какой вариант правильно задаёт переменной number значение 10?",
+      "options": [
+        { "text": "number = int 10;", "correct": false },
+        { "text": "int number;", "correct": false },
+        { "text": "int number = 10;", "correct": true },
+        { "text": "number int = 10;", "correct": false }
+      ],
+      "explain": "Сначала тип, потом имя и значение."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Что неправильно в коде?",
+      "code": "int age = 18",
+      "options": [
+        { "text": "Неправильно указано имя.", "correct": false },
+        { "text": "Не хватает точки с запятой.", "correct": true },
+        { "text": "Нельзя хранить число 18.", "correct": false },
+        { "text": "Всё написано правильно.", "correct": false }
+      ],
+      "explain": "В конце инструкции нужна ;."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "Какое значение получит переменная number?",
+      "code": "int number(15);",
+      "options": [
+        { "text": "0", "correct": false },
+        { "text": "15", "correct": true },
+        { "text": "1", "correct": false },
+        { "text": "Ошибка.", "correct": false }
+      ],
+      "explain": "Круглые скобки — один из способов инициализации."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Какое значение получит переменная?",
+      "code": "int number{25};",
+      "options": [
+        { "text": "0", "correct": false },
+        { "text": "1", "correct": false },
+        { "text": "25", "correct": true },
+        { "text": "5", "correct": false }
+      ],
+      "explain": "Фигурные скобки задают значение 25."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "Что будет храниться в переменной после выполнения кода?",
+      "code": "int number = 5;\nnumber = 12;",
+      "options": [
+        { "text": "5", "correct": false },
+        { "text": "12", "correct": true },
+        { "text": "17", "correct": false },
+        { "text": "0", "correct": false }
+      ],
+      "explain": "Значение заменяется на 12."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "Что выведет программа?",
+      "code": "int number = 7;\nnumber = 14;\nnumber = 21;\n\nstd::cout << number;",
+      "options": [
+        { "text": "7", "correct": false },
+        { "text": "14", "correct": false },
+        { "text": "21", "correct": true },
+        { "text": "42", "correct": false }
+      ],
+      "explain": "Осталось последнее значение — 21."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "Что выведет программа?",
+      "code": "int firstNumber = 10;\nint secondNumber = 20;\n\nstd::cout << firstNumber;\nstd::cout << secondNumber;",
+      "options": [
+        { "text": "firstNumber secondNumber", "correct": false },
+        { "text": "1020", "correct": true },
+        { "text": "30", "correct": false },
+        { "text": "10 20", "correct": false }
+      ],
+      "explain": "Без \\n значения склеиваются."
+    },
+    {
+      "id": "9",
+      "type": "code",
+      "question": "Напиши программу, которая создаёт firstNumber = 10, secondNumber = 20, thirdNumber = 30 (разными способами инициализации), выводит все три с новой строки, затем меняет secondNumber на 100 и выводит его снова.",
+      "starterCode": "#include <iostream>\n\nint main() {\n    // Создай три переменные разными способами\n    // Выведи их\n    // Измени secondNumber на 100 и выведи\n    return 0;\n}",
+      "expectedOutput": "10\n20\n30\n100",
+      "explain": "Используй =, () и {} для инициализации, а для вывода — std::cout с \\n."
+    }
+  ],
+  "finish": {
+    "title": "Урок завершён!",
+    "subtitle": "Ты познакомилась с числовыми переменными.",
+    "nextLesson": "Следующий урок: Типы данных."
+  }
+}

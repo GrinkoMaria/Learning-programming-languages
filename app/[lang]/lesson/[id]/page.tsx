@@ -11,12 +11,12 @@ export default function LessonPage() {
 
   return (
     <div style={{ padding: 20, color: 'var(--text)', maxWidth: 800, margin: '0 auto' }}>
-      <Link href={`/${lang}`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>
+      <Link href={`/${lang}?tab=practice`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>
         ← Назад к урокам
       </Link>
 
       <div style={{ marginTop: 20 }}>
-        {['1', '2', '3', '4', '5', '6', '7', '8'].includes(id) ? (
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(id) ? (
           <LessonPlayer lessonId={id} />
         ) : (
           <p>Этот урок ещё в разработке.</p>
