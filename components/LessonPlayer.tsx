@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import CodeEditor from '@/components/CodeEditor';
 import lesson1 from '@/data/lessons/cpp/01-intro.json';
-import lesson2 from '@/data/lessons/cpp/02-cout.json';
+import lesson2 from '@/data/lessons/cpp/02-iostream.json';
 import lesson3 from '@/data/lessons/cpp/03-main.json';
 import lesson4 from '@/data/lessons/cpp/04-semicolon.json';
 import lesson5 from '@/data/lessons/cpp/05-newline.json';

@@ -22,7 +22,7 @@ export const cppModules: ModuleMeta[] = [
 
 export const cppLessons: LessonMeta[] = [
   { id: 1, slug: '01-intro', title: 'Первое знакомство с C++', description: 'Что такое C++, компилятор и первая команда вывода.', xp: 50 },
-  { id: 2, slug: '02-cout', title: 'Подключение библиотек и iostream', description: 'Зачем нужен #include, что такое библиотека и iostream.', xp: 50 },
+  { id: 2, slug: '02-iostream', title: 'Подключение библиотек и iostream', description: 'Зачем нужен #include, что такое библиотека и iostream.', xp: 50 },
   { id: 3, slug: '03-main', title: 'Структура программы и main()', description: 'Точка входа, фигурные скобки и return 0.', xp: 50 },
   { id: 4, slug: '04-semicolon', title: 'Точка с запятой и фигурные скобки', description: 'Правила, без которых код не скомпилируется.', xp: 50 },
   { id: 5, slug: '05-newline', title: 'Перенос строки — \\n', description: 'Управляем выводом текста в консоль.', xp: 50 },
