@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { cppLessons, cppModules } from '@/data/lessons/cpp';
 import TheoryViewer from '@/components/TheoryViewer';
-import TermsViewer from '@/components/TermsViewer';
-import ExamplesViewer from '@/components/ExamplesViewer';
-import NotesViewer from '@/components/NotesViewer';
+import SectionViewer from '@/components/SectionViewer';
+import { cppTermsModules } from '@/data/content/cpp/terms';
+import { cppExamplesModules } from '@/data/content/cpp/examples';
+import { cppNotesModules } from '@/data/content/cpp/notes';
 
 export default function LanguagePage() {
   const params = useParams();
@@ -82,9 +83,126 @@ export default function LanguagePage() {
       </div>
 
       {tab === 'theory' && <TheoryViewer />}
-      {tab === 'terms' && <TermsViewer />}
-      {tab === 'examples' && <ExamplesViewer />}
-      {tab === 'notes' && <NotesViewer />}
+
+      {tab === 'terms' && (
+        <SectionViewer
+          title="Термины C++"
+          modules={cppTermsModules}
+          renderItem={(t) => (
+            <div style={{ padding: 16, background: '#fff', border: '1px solid var(--border)', borderRadius: 12 }}>
+              <strong style={{ color: 'var(--accent)', fontSize: 17 }}>{t.name}</strong>
+              <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 2 }}>{t.subtitle}</div>
+              <p style={{ margin: '8px 0 0' }}>{t.text}</p>
+              {t.example && (
+                <pre style={{ background: '#2b2a2c', color: '#f5f3f2', padding: 10, borderRadius: 8, marginTop: 8 }}>
+                  {t.example}
+                </pre>
+              )}
+            </div>
+          )}
+        />
+      )}
+
+      {tab === 'examples' && (
+        <SectionViewer
+          title="Разборы C++"
+          modules={cppExamplesModules}
+          renderItem={(ex) => (
+            <div>
+              <h3>{ex.title}</h3>
+              <pre style={{ background: '#2b2a2c', color: '#f5f3f2', padding: 12, borderRadius: 8, overflow: 'auto' }}>
+                {ex.code}
+              </pre>
+              {ex.table && (
+                <table style={{ borderCollapse: 'collapse', width: '100%', margin: '12px 0' }}>
+                  <tbody>
+                    {ex.table.map((row: string[], r: number) => (
+                      <tr key={r}>
+                        {row.map((cell: string, c: number) => (
+                          <td
+                            key={c}
+                            style={{
+                              border: '1px solid var(--border)',
+                              padding: 8,
+                              background: r === 0 ? 'var(--accent-soft)' : '#fff',
+                              fontWeight: r === 0 ? 600 : 400,
+                            }}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {ex.bullets && (
+                <ul>
+                  {ex.bullets.map((b: string, j: number) => (
+                    <li key={j}>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {ex.output && (
+                <>
+                  <p style={{ color: 'var(--muted)' }}>Что получится на экране:</p>
+                  <pre style={{ background: '#1e1e1e', color: '#d4d4d4', padding: 12, borderRadius: 8 }}>
+                    {ex.output}
+                  </pre>
+                </>
+              )}
+            </div>
+          )}
+        />
+      )}
+
+      {tab === 'notes' && (
+        <SectionViewer
+          title="Быстрые конспекты"
+          modules={cppNotesModules}
+          renderItem={(n) => (
+            <div>
+              <h3>{n.title}</h3>
+              {n.text && <p>{n.text}</p>}
+              {n.code && (
+                <pre style={{ background: '#2b2a2c', color: '#f5f3f2', padding: 12, borderRadius: 8 }}>
+                  {n.code}
+                </pre>
+              )}
+              {n.list && (
+                <ul>
+                  {n.list.map((li: string, i: number) => (
+                    <li key={i}>{li}</li>
+                  ))}
+                </ul>
+              )}
+              {n.table && (
+                <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+                  <tbody>
+                    {n.table.map((row: string[], i: number) => (
+                      <tr key={i}>
+                        {row.map((cell: string, j: number) => (
+                          <td
+                            key={j}
+                            style={{
+                              border: '1px solid var(--border)',
+                              padding: 8,
+                              background: i === 0 ? 'var(--accent-soft)' : '#fff',
+                              fontWeight: i === 0 ? 600 : 400,
+                            }}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          )}
+        />
+      )}
 
       {tab === 'practice' && (
         <>
