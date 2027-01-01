@@ -51,8 +51,8 @@ export default function LanguagePage() {
   };
 
   const tabs = [
+    { id: 'practice', label: 'Практика', primary: true },
     { id: 'theory', label: 'Теория' },
-    { id: 'practice', label: 'Практика' },
     { id: 'terms', label: 'Термины' },
     { id: 'examples', label: 'Разборы' },
     { id: 'notes', label: 'Быстрые конспекты' },
@@ -68,9 +68,10 @@ export default function LanguagePage() {
             key={t.id}
             onClick={() => setTab(t.id)}
             style={{
-              padding: '8px 16px',
-              background: tab === t.id ? 'var(--accent)' : 'var(--muted)',
-              color: '#fff',
+              padding: t.primary ? '10px 20px' : '8px 16px',
+              background: tab === t.id ? 'var(--accent)' : t.primary ? 'var(--accent-soft)' : 'var(--muted)',
+              color: tab === t.id ? '#fff' : t.primary ? 'var(--text)' : '#fff',
+              fontWeight: t.primary ? 600 : 400,
               border: 'none',
               borderRadius: 8,
               cursor: 'pointer',
@@ -151,6 +152,7 @@ export default function LanguagePage() {
                   </pre>
                 </>
               )}
+              {ex.after && <p>{ex.after}</p>}
             </div>
           )}
         />

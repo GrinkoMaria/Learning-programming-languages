@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import CodeEditor from '@/components/CodeEditor';
 import lesson1 from '@/data/lessons/cpp/01-intro.json';
 import lesson2 from '@/data/lessons/cpp/02-cout.json';
@@ -107,9 +108,9 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
         <p>{lesson.finish.subtitle}</p>
         <h2 style={{ color: 'var(--accent)' }}>+{xp} XP</h2>
         <p>{lesson.finish.nextLesson}</p>
-        <a href="/cpp?tab=practice" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
+        <Link href="/cpp?tab=practice" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
           ← Вернуться к списку уроков
-        </a>
+        </Link>
       </div>
     );
   }
@@ -120,9 +121,17 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
         <div style={{ width: `${progress}%`, height: '100%', background: 'var(--accent)', borderRadius: 4 }} />
       </div>
 
-      <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>
-        Задание {index + 1} из {steps.length}
-      </p>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+        <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>
+          Задание {index + 1} из {steps.length}
+        </p>
+        <Link
+          href={`/cpp/theory/${lessonId}`}
+          style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'none' }}
+        >
+          Открыть теорию урока →
+        </Link>
+      </div>
 
       <h3 style={{ fontSize: 20 }}>
         {index + 1}. {step.question}
