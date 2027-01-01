@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { cppLessons, cppModules } from '@/data/lessons/cpp';
 import TheoryViewer from '@/components/TheoryViewer';
+import TermsViewer from '@/components/TermsViewer';
+import ExamplesViewer from '@/components/ExamplesViewer';
+import NotesViewer from '@/components/NotesViewer';
 
 export default function LanguagePage() {
   const params = useParams();
@@ -79,6 +82,9 @@ export default function LanguagePage() {
       </div>
 
       {tab === 'theory' && <TheoryViewer />}
+      {tab === 'terms' && <TermsViewer />}
+      {tab === 'examples' && <ExamplesViewer />}
+      {tab === 'notes' && <NotesViewer />}
 
       {tab === 'practice' && (
         <>
@@ -188,10 +194,6 @@ export default function LanguagePage() {
           })}
         </>
       )}
-
-      {tab === 'terms' && <p>Здесь будет глоссарий терминов.</p>}
-      {tab === 'examples' && <p>Здесь будут разборы примеров.</p>}
-      {tab === 'notes' && <p>Здесь будут быстрые конспекты.</p>}
     </div>
   );
 }
