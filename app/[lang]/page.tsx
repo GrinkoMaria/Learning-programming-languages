@@ -20,9 +20,9 @@ export default function LanguagePage() {
     if (typeof window !== 'undefined') {
       const urlParams = new URLSearchParams(window.location.search);
       const t = urlParams.get('tab');
-      if (t === 'practice' || t === 'terms' || t === 'examples' || t === 'notes') return t;
+      if (t === 'practice' || t === 'terms' || t === 'examples' || t === 'notes' || t === 'theory') return t;
     }
-    return 'theory';
+    return 'practice';
   });
 
   const [done, setDone] = useState<Record<number, boolean>>({});
