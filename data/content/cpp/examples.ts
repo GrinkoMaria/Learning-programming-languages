@@ -378,4 +378,71 @@ export const cppExamplesModules: ModuleContent<ExampleItem>[] = [
       },
     ],
   },
+  {
+    moduleId: 2,
+    moduleTitle: 'Модуль 2. Переменные',
+    lessons: [
+      {
+        lessonId: 9,
+        lessonTitle: 'Урок 9. Числовые переменные',
+        items: [
+          {
+            title: 'Разбор 1. Объявление переменной',
+            code: 'int age;',
+            bullets: [
+              'int — тип данных для целых чисел.',
+              'age — имя переменной.',
+              '; — завершение инструкции.',
+              'Мы создали переменную age, но не задали ей начальное значение.',
+            ],
+          },
+          {
+            title: 'Разбор 2. Три способа инициализации',
+            code: 'int firstNumber = 10;\nint secondNumber(20);\nint thirdNumber{30};',
+            bullets: [
+              'firstNumber получает значение 10 через =.',
+              'secondNumber получает значение 20 через ().',
+              'thirdNumber получает значение 30 через {}.',
+              'Все три переменные хранят целые числа.',
+            ],
+          },
+          {
+            title: 'Разбор 3. Инициализация нулём',
+            code: 'int number{};',
+            bullets: ['Переменная number получает значение 0.'],
+            after: 'Это удобный способ создать переменную с нулевым начальным значением.',
+          },
+          {
+            title: 'Разбор 4. Изменение значения',
+            code: 'int number = 5;\n\nnumber = 15;\nnumber = 25;',
+            bullets: [
+              'Создаётся переменная со значением 5.',
+              'Значение меняется на 15.',
+              'Значение меняется на 25.',
+              'В итоге в переменной хранится число 25.',
+            ],
+          },
+          {
+            title: 'Разбор 5. Вывод нескольких переменных',
+            code: '#include <iostream>\n\nint main() {\n    int firstNumber = 10;\n    int secondNumber = 20;\n\n    std::cout << firstNumber << "\\n";\n    std::cout << secondNumber;\n\n    return 0;\n}',
+            output: '10\n20',
+            after: 'Первая переменная выводится на первой строке, вторая — на следующей.',
+          },
+          {
+            title: 'Разбор 6. Полная программа',
+            code: '#include <iostream>\n\nint main() {\n    int firstNumber = 10;\n    int secondNumber(20);\n    int thirdNumber{30};\n\n    std::cout << firstNumber << "\\n";\n    std::cout << secondNumber << "\\n";\n    std::cout << thirdNumber << "\\n";\n\n    secondNumber = 100;\n\n    std::cout << secondNumber;\n\n    return 0;\n}',
+            bullets: [
+              'Создаются три переменные.',
+              'Каждая получает своё начальное значение.',
+              'Значения выводятся на экран.',
+              'Переменная secondNumber получает новое значение 100.',
+              'На экран выводится обновлённое значение.',
+            ],
+            output: '10\n20\n30\n100',
+            after: 'Главное: при изменении переменной её предыдущее значение заменяется новым.',
+          },
+        ],
+      },
+    ],
+  },
 ];
