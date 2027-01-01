@@ -109,7 +109,7 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
         <h2 style={{ color: 'var(--accent)' }}>+{xp} XP</h2>
         <p>{lesson.finish.nextLesson}</p>
         <Link href="/cpp?tab=practice" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
-          ← Вернуться к списку уроков
+          ← Вернуться к практике
         </Link>
       </div>
     );
@@ -121,17 +121,9 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
         <div style={{ width: `${progress}%`, height: '100%', background: 'var(--accent)', borderRadius: 4 }} />
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-        <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>
-          Задание {index + 1} из {steps.length}
-        </p>
-        <Link
-          href={`/cpp/theory/${lessonId}`}
-          style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'none' }}
-        >
-          Открыть теорию урока →
-        </Link>
-      </div>
+      <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>
+        Задание {index + 1} из {steps.length}
+      </p>
 
       <h3 style={{ fontSize: 20 }}>
         {index + 1}. {step.question}
@@ -261,6 +253,23 @@ export default function LessonPlayer({ lessonId = '1' }: { lessonId?: string }) 
           Дальше
         </button>
       )}
+
+      <div style={{ marginTop: 24, display: 'flex', justifyContent: 'center' }}>
+        <Link
+          href={`/cpp/theory/${lessonId}`}
+          style={{
+            display: 'inline-block',
+            padding: '10px 20px',
+            background: 'var(--accent)',
+            color: '#fff',
+            borderRadius: 8,
+            textDecoration: 'none',
+            fontWeight: 600,
+          }}
+        >
+          Открыть теорию урока →
+        </Link>
+      </div>
     </div>
   );
 }
