@@ -37,4 +37,5 @@ export const cppLessons: LessonMeta[] = [
   { id: 7, moduleId: 1, slug: '07-review', title: 'Повторение: первые шаги в C++', description: 'Закрепляем первые три урока.', xp: 50, available: true },
   { id: 8, moduleId: 1, slug: '08-final-review', title: 'Итоговое повторение: собираем свою программу', description: 'Собираем всё вместе и завершаем модуль.', xp: 50, available: true },
   { id: 9, moduleId: 2, slug: '09-numeric-variables', title: 'Числовые переменные', description: 'Как создавать переменные, задавать значения и выводить их.', xp: 50, available: true },
+  { id: 10, moduleId: 2, slug: '10-float', title: 'Тип float', description: 'Дробные числа с плавающей точкой.', xp: 50, available: true },
 ];

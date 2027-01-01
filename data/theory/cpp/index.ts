@@ -7,6 +7,7 @@ import { theoryLesson6 } from './06-comments';
 import { theoryLesson7 } from './07-review';
 import { theoryLesson8 } from './08-final-review';
 import { theoryLesson9 } from './09-numeric-variables';
+import { theoryLesson10 } from './10-float';
 
 export const cppTheoryModules = [
   {
@@ -19,7 +20,7 @@ export const cppTheoryModules = [
     id: 2,
     title: 'Раздел 2 · Переменные',
     description: 'Числовые переменные, типы данных и работа с ними.',
-    lessons: [theoryLesson9],
+    lessons: [theoryLesson9, theoryLesson10],
   },
 ];
 
@@ -48,4 +49,5 @@ export const cppTerms = [
   ['Многострочный комментарий', 'Комментарий, ограниченный символами /* */'],
   ['Переменная', 'Именованная область памяти для хранения значения'],
   ['Инициализация', 'Задание начального значения переменной'],
+  ['float', 'Тип данных для дробных чисел'],
 ];

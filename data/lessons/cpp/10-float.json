@@ -1,0 +1,135 @@
+{
+  "id": "cpp-10-float",
+  "language": "cpp",
+  "title": "Урок 10. Тип float",
+  "xpPerCorrect": 5,
+  "steps": [
+    {
+      "id": "1",
+      "type": "choice",
+      "question": "Для чего используется тип float?",
+      "options": [
+        { "text": "Для хранения целых чисел.", "correct": false },
+        { "text": "Для хранения дробных чисел.", "correct": true },
+        { "text": "Для хранения текста.", "correct": false },
+        { "text": "Для хранения логических значений.", "correct": false }
+      ],
+      "explain": "float — для дробных чисел."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "question": "Как правильно объявить переменную temperature типа float?",
+      "options": [
+        { "text": "temperature float;", "correct": false },
+        { "text": "float temperature;", "correct": true },
+        { "text": "number temperature;", "correct": false },
+        { "text": "create float temperature;", "correct": false }
+      ],
+      "explain": "Сначала тип float, затем имя."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "question": "Как правильно создать переменную price со значением 15.5?",
+      "options": [
+        { "text": "float price = 15.5;", "correct": true },
+        { "text": "price float = 15.5;", "correct": false },
+        { "text": "float = price 15.5;", "correct": false },
+        { "text": "price = float 15.5;", "correct": false }
+      ],
+      "explain": "float price = 15.5;."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "question": "Какое значение хранится в переменной?",
+      "code": "float number{3.75f};",
+      "options": [
+        { "text": "3", "correct": false },
+        { "text": "75", "correct": false },
+        { "text": "3.75", "correct": true },
+        { "text": "0", "correct": false }
+      ],
+      "explain": "Фигурные скобки задают значение 3.75."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "question": "Для чего используется буква f после числа?",
+      "code": "float number = 5.5f;",
+      "options": [
+        { "text": "Обозначает текст.", "correct": false },
+        { "text": "Указывает на значение типа float.", "correct": true },
+        { "text": "Завершает инструкцию.", "correct": false },
+        { "text": "Обозначает имя переменной.", "correct": false }
+      ],
+      "explain": "f указывает, что это float."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "question": "Что неправильно в записи?",
+      "code": "float temperature = 36,6;",
+      "options": [
+        { "text": "Нельзя использовать float.", "correct": false },
+        { "text": "Дробная часть отделяется точкой, а не запятой.", "correct": true },
+        { "text": "Не хватает имени переменной.", "correct": false },
+        { "text": "Всё написано правильно.", "correct": false }
+      ],
+      "explain": "В C++ дробная часть отделяется точкой."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "question": "Что выведет программа?",
+      "code": "float number = 7.5f;\nstd::cout << number;",
+      "options": [
+        { "text": "number", "correct": false },
+        { "text": "7", "correct": false },
+        { "text": "7.5", "correct": true },
+        { "text": "float", "correct": false }
+      ],
+      "explain": "Выводится значение 7.5."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "question": "Какое значение будет храниться в переменной после выполнения кода?",
+      "code": "float number = 2.5f;\nnumber = 8.75f;",
+      "options": [
+        { "text": "2.5", "correct": false },
+        { "text": "8.75", "correct": true },
+        { "text": "11.25", "correct": false },
+        { "text": "0", "correct": false }
+      ],
+      "explain": "Значение заменяется на 8.75."
+    },
+    {
+      "id": "9",
+      "type": "choice",
+      "question": "Какие варианты правильно создают переменную типа float?",
+      "code": "1. float number = 4.5f;\n2. float number(4.5f);\n3. float number{4.5f};\n4. number float = 4.5f;",
+      "options": [
+        { "text": "Только 1.", "correct": false },
+        { "text": "Только 2 и 3.", "correct": false },
+        { "text": "1, 2 и 3.", "correct": true },
+        { "text": "Все четыре варианта.", "correct": false }
+      ],
+      "explain": "Варианты 1, 2 и 3 корректны."
+    },
+    {
+      "id": "10",
+      "type": "code",
+      "question": "Напиши программу, которая создаёт temperature = 36.6, weight = 55.5, distance = 12.75 (разными способами: =, (), {}), выводит все три с новой строки, затем меняет temperature на 37.2 и выводит снова.",
+      "starterCode": "#include <iostream>\n\nint main() {\n    // Создай три переменные типа float разными способами\n    // Выведи их с новой строки\n    // Измени temperature на 37.2 и выведи\n    return 0;\n}",
+      "expectedOutput": "36.6\n55.5\n12.75\n37.2",
+      "explain": "Используй float, суффикс f и \\n при выводе."
+    }
+  ],
+  "finish": {
+    "title": "Урок завершён!",
+    "subtitle": "Ты познакомилась с типом float и научилась работать с дробными числами.",
+    "nextLesson": "Следующий урок: Тип double."
+  }
+}
