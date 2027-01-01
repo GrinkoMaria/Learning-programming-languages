@@ -27,8 +27,8 @@ export default function TheoryLessonPage() {
     return (
       <div style={{ padding: 20 }}>
         <p>Теория для этого урока пока не добавлена.</p>
-        <Link href={`/${lang}?tab=practice`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>
-          ← Назад к практике
+        <Link href={`/${lang}/lesson/${id}`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>
+          ← Назад к уроку
         </Link>
       </div>
     );
@@ -36,8 +36,8 @@ export default function TheoryLessonPage() {
 
   return (
     <div style={{ padding: 20, maxWidth: 800, margin: '0 auto', color: 'var(--text)' }}>
-      <Link href={`/${lang}?tab=practice`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>
-        ← Назад к практике
+      <Link href={`/${lang}/lesson/${id}`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>
+        ← Назад к уроку
       </Link>
 
       <h1>{lesson.title}</h1>
