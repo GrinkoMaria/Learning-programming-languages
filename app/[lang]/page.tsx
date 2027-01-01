@@ -209,7 +209,7 @@ export default function LanguagePage() {
       {tab === 'practice' && (
         <>
           {modules.map((mod) => {
-            const list = mod.id === 1 ? lessons : lessons.filter((l) => l.id >= mod.id * 100 && l.id < (mod.id + 1) * 100);
+            const list = lessons.filter((l) => l.moduleId === mod.id);
             const isOpen = !!openModules[mod.id];
 
             return (
