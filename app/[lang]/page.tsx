@@ -240,7 +240,6 @@ export default function LanguagePage() {
                 {isOpen && (
                   <div style={{ padding: '0 20px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
                     {list.map((lesson) => {
-                      const available = lesson.id <= 8;
                       const isDone = !!done[lesson.id];
 
                       return (
@@ -272,7 +271,7 @@ export default function LanguagePage() {
                             </p>
                           </div>
 
-                          {available ? (
+                          {lesson.available ? (
                             <Link
                               href={`/${lang}/lesson/${lesson.id}`}
                               style={{

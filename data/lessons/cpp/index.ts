@@ -4,6 +4,7 @@ export type LessonMeta = {
   title: string;
   description: string;
   xp: number;
+  available: boolean;
 };
 
 export type ModuleMeta = {
@@ -21,12 +22,12 @@ export const cppModules: ModuleMeta[] = [
 ];
 
 export const cppLessons: LessonMeta[] = [
-  { id: 1, slug: '01-intro', title: 'Первое знакомство с C++', description: 'Что такое C++, компилятор и первая команда вывода.', xp: 50 },
-  { id: 2, slug: '02-iostream', title: 'Подключение библиотек и iostream', description: 'Зачем нужен #include, что такое библиотека и iostream.', xp: 50 },
-  { id: 3, slug: '03-main', title: 'Структура программы и main()', description: 'Точка входа, фигурные скобки и return 0.', xp: 50 },
-  { id: 4, slug: '04-semicolon', title: 'Точка с запятой и фигурные скобки', description: 'Правила, без которых код не скомпилируется.', xp: 50 },
-  { id: 5, slug: '05-newline', title: 'Перенос строки — \\n', description: 'Управляем выводом текста в консоль.', xp: 50 },
-  { id: 6, slug: '06-comments', title: 'Комментарии в C++', description: 'Как оставлять пояснения в коде.', xp: 50 },
-  { id: 7, slug: '07-review', title: 'Повторение: первые шаги в C++', description: 'Закрепляем первые три урока.', xp: 50 },
-  { id: 8, slug: '08-final-review', title: 'Итоговое повторение: собираем свою программу', description: 'Собираем всё вместе и завершаем модуль.', xp: 50 },
+  { id: 1, slug: '01-intro', title: 'Первое знакомство с C++', description: 'Что такое C++, компилятор и первая команда вывода.', xp: 50, available: true },
+  { id: 2, slug: '02-iostream', title: 'Подключение библиотек и iostream', description: 'Зачем нужен #include, что такое библиотека и iostream.', xp: 50, available: true },
+  { id: 3, slug: '03-main', title: 'Структура программы и main()', description: 'Точка входа, фигурные скобки и return 0.', xp: 50, available: true },
+  { id: 4, slug: '04-semicolon', title: 'Точка с запятой и фигурные скобки', description: 'Правила, без которых код не скомпилируется.', xp: 50, available: true },
+  { id: 5, slug: '05-newline', title: 'Перенос строки — \\n', description: 'Управляем выводом текста в консоль.', xp: 50, available: true },
+  { id: 6, slug: '06-comments', title: 'Комментарии в C++', description: 'Как оставлять пояснения в коде.', xp: 50, available: true },
+  { id: 7, slug: '07-review', title: 'Повторение: первые шаги в C++', description: 'Закрепляем первые три урока.', xp: 50, available: true },
+  { id: 8, slug: '08-final-review', title: 'Итоговое повторение: собираем свою программу', description: 'Собираем всё вместе и завершаем модуль.', xp: 50, available: true },
 ];
