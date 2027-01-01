@@ -22,6 +22,13 @@ export default function LanguagePage() {
   });
 
   const [done, setDone] = useState<Record<number, boolean>>({});
+  const [openModules, setOpenModules] = useState<Record<number, boolean>>(() => {
+    const initial: Record<number, boolean> = {};
+    for (const mod of cppModules) {
+      initial[mod.id] = mod.id === 1;
+    }
+    return initial;
+  });
 
   useEffect(() => {
     const map: Record<number, boolean> = {};
@@ -34,6 +41,10 @@ export default function LanguagePage() {
     }
     setDone(map);
   }, [lessons]);
+
+  const toggleModule = (modId: number) => {
+    setOpenModules((prev) => ({ ...prev, [modId]: !prev[modId] }));
+  };
 
   const tabs = [
     { id: 'theory', label: 'Теория' },
@@ -73,78 +84,105 @@ export default function LanguagePage() {
         <>
           {modules.map((mod) => {
             const list = mod.id === 1 ? lessons : lessons.filter((l) => l.id >= mod.id * 100 && l.id < (mod.id + 1) * 100);
+            const isOpen = !!openModules[mod.id];
 
             return (
-              <div key={mod.id} style={{ marginTop: 30 }}>
-                <h2 style={{ marginBottom: 4 }}>{mod.title}</h2>
-                <p style={{ color: 'var(--muted)', marginTop: 0 }}>{mod.description}</p>
+              <div key={mod.id} style={{ marginTop: 24, border: '1px solid var(--border)', borderRadius: 12, background: '#fff', overflow: 'hidden' }}>
+                <button
+                  onClick={() => toggleModule(mod.id)}
+                  style={{
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: 20,
+                    background: '#fff',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    color: 'var(--text)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <div>
+                    <h2 style={{ margin: 0, fontSize: 20 }}>{mod.title}</h2>
+                    <p style={{ color: 'var(--muted)', margin: '6px 0 0' }}>{mod.description}</p>
+                  </div>
+                  <span style={{ fontSize: 20, color: 'var(--muted)' }}>{isOpen ? '▾' : '▸'}</span>
+                </button>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                  {list.map((lesson) => {
-                    const available = lesson.id <= 8;
-                    const isDone = !!done[lesson.id];
+                {isOpen && (
+                  <div style={{ padding: '0 20px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {list.map((lesson) => {
+                      const available = lesson.id <= 8;
+                      const isDone = !!done[lesson.id];
 
-                    return (
-                      <div
-                        key={lesson.id}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: 16,
-                          padding: 20,
-                          background: isDone ? '#f1efee' : '#fff',
-                          border: '1px solid var(--border)',
-                          borderRadius: 12,
-                          opacity: isDone ? 0.75 : 1,
-                          transition: 'opacity 0.15s',
-                        }}
-                      >
-                        <div>
-                          <h3 style={{ margin: 0, color: isDone ? 'var(--muted)' : 'var(--accent)' }}>
-                            Урок {lesson.id}. {lesson.title}
-                            {isDone && ' ✓'}
-                          </h3>
-                          <p style={{ margin: '6px 0 0', color: 'var(--muted)' }}>{lesson.description}</p>
-                          <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--muted)' }}>
-                            +{lesson.xp} XP
-                          </p>
+                      return (
+                        <div
+                          key={lesson.id}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: 16,
+                            padding: 16,
+                            background: isDone ? '#f1efee' : '#fff',
+                            border: '1px solid var(--border)',
+                            borderRadius: 10,
+                            opacity: isDone ? 0.75 : 1,
+                            transition: 'opacity 0.15s',
+                          }}
+                        >
+                          <div>
+                            <h3 style={{ margin: 0, fontSize: 17, color: isDone ? 'var(--muted)' : 'var(--accent)' }}>
+                              Урок {lesson.id}. {lesson.title}
+                              {isDone && ' ✓'}
+                            </h3>
+                            <p style={{ margin: '4px 0 0', color: 'var(--muted)', fontSize: 14 }}>
+                              {lesson.description}
+                            </p>
+                            <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--muted)' }}>
+                              +{lesson.xp} XP
+                            </p>
+                          </div>
+
+                          {available ? (
+                            <Link
+                              href={`/${lang}/lesson/${lesson.id}`}
+                              style={{
+                                padding: '8px 16px',
+                                background: isDone ? 'var(--muted)' : 'var(--accent)',
+                                color: '#fff',
+                                borderRadius: 8,
+                                textDecoration: 'none',
+                                whiteSpace: 'nowrap',
+                                fontSize: 14,
+                              }}
+                            >
+                              {isDone ? 'Пройти снова' : 'Начать'}
+                            </Link>
+                          ) : (
+                            <button
+                              disabled
+                              style={{
+                                padding: '8px 16px',
+                                background: 'var(--border)',
+                                color: 'var(--muted)',
+                                borderRadius: 8,
+                                border: 'none',
+                                whiteSpace: 'nowrap',
+                                cursor: 'not-allowed',
+                                fontSize: 14,
+                              }}
+                            >
+                              Скоро
+                            </button>
+                          )}
                         </div>
-
-                        {available ? (
-                          <Link
-                            href={`/${lang}/lesson/${lesson.id}`}
-                            style={{
-                              padding: '10px 20px',
-                              background: isDone ? 'var(--muted)' : 'var(--accent)',
-                              color: '#fff',
-                              borderRadius: 8,
-                              textDecoration: 'none',
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            {isDone ? 'Пройти снова' : 'Начать'}
-                          </Link>
-                        ) : (
-                          <button
-                            disabled
-                            style={{
-                              padding: '10px 20px',
-                              background: 'var(--border)',
-                              color: 'var(--muted)',
-                              borderRadius: 8,
-                              border: 'none',
-                              whiteSpace: 'nowrap',
-                              cursor: 'not-allowed',
-                            }}
-                          >
-                            Скоро
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}
