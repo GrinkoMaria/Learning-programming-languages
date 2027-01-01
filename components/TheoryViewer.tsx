@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { cppTheoryModules, cppTerms } from '@/data/theory/cpp';
+import { cppTheoryModules, cppTerms, cppTermsShort } from '@/data/theory/cpp';
 
 type Section = {
   heading: string;
@@ -98,6 +98,7 @@ export default function TheoryViewer() {
   }
 
   const lesson = mod.lessons[lessonIdx];
+  const terms = lesson.id >= 9 ? cppTermsShort : cppTerms;
 
   return (
     <div style={{ padding: 20 }}>
@@ -185,7 +186,7 @@ export default function TheoryViewer() {
         <h3>Словарь основных терминов</h3>
         <table style={{ borderCollapse: 'collapse', width: '100%' }}>
           <tbody>
-            {cppTerms.map(([term, def], i) => (
+            {terms.map(([term, def], i) => (
               <tr key={i}>
                 <td style={{ border: '1px solid var(--border)', padding: 8, fontWeight: 600, width: 220 }}>{term}</td>
                 <td style={{ border: '1px solid var(--border)', padding: 8 }}>{def}</td>
